@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-s/cale=1.0">
+    <title>NOVA | The Future of Competition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0d1a2f;
+            --secondary-color: #172a45;
+            --accent-color: #64ffda;
+            --text-color: #ccd6f6;
+            --light-text-color: #8892b0;
+            --font-family: 'Poppins', sans-serif;
+            --container-width: 1100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--primary-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            height: 100vh;
+            background-image: linear-gradient(rgba(13, 26, 47, 0.8), rgba(13, 26, 47, 0.8)), url('https://images.unsplash.com/photo-1549474773-a8596660144d?q=80&w=2940&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-button {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 15px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .hero-button:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        /* --- Content Sections --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--text-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: var(--light-text-color);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--light-text-color);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 1rem;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.8rem;
+            color: var(--light-text-color);
+        }
+
+        .feature-list i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .button-link {
+            display: inline-block;
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 15px 30px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .button-link:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        /* New Styles for buttons below cards */
+        .sponsorship-link-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .scoreboard-link-container {
+            text-align: center;
+        }
+        
+        /* New Competition Section Styles */
+        .competition-card {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .competition-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .competition-card h3 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .competition-card p {
+            color: var(--light-text-color);
+            margin-bottom: 1rem;
+        }
+
+        .competition-card .date-location {
+            font-style: italic;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .competition-button {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px 20px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .competition-button:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        /* --- News Section Styles --- */
+        .news-card {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            text-align: left;
+        }
+
+        .news-card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .news-card .news-date {
+            font-style: italic;
+            color: var(--light-text-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* --- Call to Action --- */
+        .cta {
+            text-align: center;
+            padding: 50px 0;
+        }
+        
+        .cta-content {
+            background-color: var(--secondary-color);
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            margin-bottom: 2rem;
+        }
+
+        /* New Sponsors Section Styles */
+        .sponsor-card {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px; /* Ensures consistent card height */
+        }
+        .sponsor-card h3 {
+            color: var(--text-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem; /* Added margin for spacing */
+        }
+
+        .sponsor-card p {
+            color: var(--light-text-color);
+            font-size: 1rem;
+            margin-top: 0;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--secondary-color);
+            color: var(--light-text-color);
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">NOVA</div>
+            <ul>
+                <li><a href="#hosting">Hosting</a></li>
+                <li><a href="#scoreboard">Scoreboard</a></li>
+                <li><a href="#competitions">Competitions</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#sponsors">Sponsors</a></li>
+                <li><a href="#partners">Partners</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>The Future of Competition</h1>
+                <p>We blend cutting-edge technology with seamless event management to deliver unforgettable competition experiences.</p>
+                <a href="#contact" class="hero-button">Get Started</a>
+            </div>
+        </section>
+
+        <section id="hosting" class="container">
+            <h2 class="section-title">Competition Hosting</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Customized Planning</h3>
+                    <p>We work with you to plan every detail, from venue selection and layout to scheduling and bracket management.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Venue and logistics management</li>
+                        <li><i class="fas fa-check-circle"></i> Detailed event scheduling</li>
+                        <li><i class="fas fa-check-circle"></i> Professional on-site support</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Athlete & Coach Portals</h3>
+                    <p>Secure, easy-to-use platforms for registration, payment, and information dissemination, accessible 24/7.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Secure online registration</li>
+                        <li><i class="fas fa-check-circle"></i> Automated communication</li>
+                        <li><i class="fas fa-check-circle"></i> Easy document submission</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="scoreboard" class="container">
+            <h2 class="section-title">Scoreboard Technology</h2>
+            <p class="section-subtitle">Our flagship product is more than just a display—it's the heart of your event.</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Real-Time Updates</h3>
+                    <p>Effortlessly manage scores, time, and match data with our intuitive and reliable interface for instant updates.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-chart-line"></i> Real-time scoring</li>
+                        <li><i class="fas fa-stopwatch"></i> Automated timers and countdowns</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Penalty and foul tracking</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>High-Impact Graphics</h3>
+                    <p>Captivate your audience with fully customizable graphics, animations, and team logos that stand out.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-palette"></i> Customizable color schemes</li>
+                        <li><i class="fas fa-camera"></i> Player photo displays</li>
+                        <li><i class="fas fa-video"></i> Video highlights and replays</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="scoreboard-link-container">
+                <a href="https://marky-idk.github.io/nova-scoreboard-.9.0/html.html" class="button-link" target="_blank">View Our Scoreboard</a>
+            </div>
+        </section>
+
+        <section id="competitions" class="container">
+            <h2 class="section-title">Upcoming & Past Competitions</h2>
+            <p class="section-subtitle">View our schedule of events and see the results from previous tournaments.</p>
+            <div class="cards-grid">
+                <div class="competition-card">
+                    <h3>Mini 7-B Grand Series</h3>
+                    <span class="date-location">August 18, 2025 | Past Event</span>
+                    <p>Relive the excitement of our last major competition. Check out the final scores and highlights from a day of intense matches.</p>
+                    <a href="#" class="competition-button">View Results</a>
+                </div>
+                <div class="competition-card">
+                    <h3>Mini 7-B Grand Open</h3>
+                    <span class="date-location">August 13, 2025 | Past Event</span>
+                    <p>Relive the excitement of our last major competition. Check out the final scores and highlights from a day of intense matches.</p>
+                    <a href="#" class="competition-button">View Results</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="case-studies" class="container">
+            <h2 class="section-title">Case Studies</h2>
+            <p class="section-subtitle">Mini 7-B Grand Series: Podium Finishers</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>1st Place</h3>
+                    <p>Mark Caraman</p>
+                    <p>Secured the top spot with a flawless tournament record, demonstrating unparalleled skill and strategic execution.</p>
+                </div>
+                <div class="card">
+                    <h3>2nd Place</h3>
+                    <p>Lupu David</p>
+                    <p>Showcased incredible speed and agility, battling his way to a strong second-place finish in a series of nail-biting matches.</p>
+                </div>
+                <div class="card">
+                    <h3>3rd Place</h3>
+                    <p>Gheorghe Catana</p>
+                    <p>Took the bronze medal after a hard-fought performance, proving his resilience and determination against fierce competition.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="news" class="container">
+            <h2 class="section-title">Latest News & Updates</h2>
+            <div class="cards-grid">
+                <div class="news-card">
+                    <h3>Results are in!: Grand Series</h3>
+                    <span class="news-date">August 18, 2025</span>
+                    <p>The Grand Series passed, second ever competition but first using the "Nova" scoreboard, glad that it went well, to see the result, go to case studies!</p>
+                </div>
+                <div class="news-card">
+                    <h3>NOVA Unveils New Scoreboard Features</h3>
+                    <span class="news-date">August 16, 2025</span>
+                    <p>We are thrilled to announce major updates to our scoreboard technology, we made big changes to our scoreboard and publishing it today! To see the features, go to the scoreboard!</p>
+                </div>
+                <div class="news-card">
+                    <h3>Partner Spotlight: Grand Series 2025</h3>
+                    <span class="news-date">August 14, 2025</span>
+                    <p>Im ready to announce that we will have another competition! Welcome in Mini 7-B Grand Series! The first ever competition that will be used the scoreboard "Nova"</p>
+                </div>
+                <div class="news-card">
+                    <h3>First Competition: Grand Series</h3>
+                    <span class="news-date">August 12, 2025</span>
+                    <p>We are announcing out first ever competition! Mini 7-B Grand Open! If it goes well and evreybody is having fun, might as well make another one! The scoreboards we will be using is "Total TKD"</p>
+                </div>
+                <div class="news-card">
+                    <h3>One day left: Grand Series</h3>
+                    <span class="news-date">August 17, 2025</span>
+                    <p>One day left into the competition, one day left to the registration, quickly claim ur spot and become a champion with us!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sponsors" class="container">
+            <h2 class="section-title">Fuel the Future of Competition!</h2>
+            <p class="section-subtitle">Partner with NOVA and showcase your brand to a passionate audience of athletes, families, and fans. Your support helps us create unforgettable experiences.</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Reach Your Audience</h3>
+                    <p>Connect with a dedicated community. Your brand will be seen by hundreds of local athletes and their supporters.</p>
+                </div>
+                <div class="card">
+                    <h3>Be a Part of the Action</h3>
+                    <p>Get exclusive on-site branding, from prominent banners to scoreboard displays, making your brand a key part of the event.</p>
+                </div>
+                <div class="card">
+                    <h3>Empower Athletes</h3>
+                    <p>Your sponsorship directly supports the growth of competitions and helps athletes achieve their dreams.</p>
+                </div>
+            </div>
+            <div class="sponsorship-link-container">
+                <a href="https://tally.so/r/mJP0Wr" class="button-link" target="_blank">Become a Sponsor</a>
+            </div>
+        </section>
+
+        <section id="partners" class="container">
+            <h2 class="section-title">Our Valued Partners</h2>
+            <div class="cards-grid">
+                <div class="sponsor-card">
+                    <h3>Egoist League</h3>
+                    <p>A premier football league dedicated to showcasing top talent and fierce competition. Great moldovian football and worth trying out!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="cta">
+            <div class="container cta-content">
+                <h2>Ready to Elevate Your Next Competition?</h2>
+                <p>Contact us today to learn how NOVA can help you succeed.</p>
+                <a href="#" class="hero-button">Contact Us</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="logo">NOVA</div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
